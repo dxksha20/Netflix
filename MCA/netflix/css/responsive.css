@@ -1,0 +1,2 @@
+/* Optional global responsive helpers for future page additions. */
+@media(max-width:500px){.hide-mobile{display:none!important}.stack-mobile{flex-direction:column!important}}

@@ -1,0 +1,2 @@
+/* Search uses browse.css for shared navigation and cards; this file is kept for page-specific extensions. */
+.search-input-wrap{position:relative}.search-input-wrap:before{content:'⌕';position:absolute;left:12px;top:10px;font-size:1.3rem}.search-input-wrap input{padding-left:42px!important}
