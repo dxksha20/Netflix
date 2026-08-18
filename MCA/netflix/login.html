@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netflix - Sign In</title>
+<link rel="stylesheet" href="css/login.css">
+</head>
+<body class="auth-body">
+
+  <header class="auth-header">
+    <a href="index.html" class="back-btn" aria-label="Back">←</a>
+    <a href="index.html">
+    <img
+    src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg"
+    alt="Netflix"
+    class="logo"
+>
+    </a>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-box">
+      <h1>Sign In</h1>
+
+      <p class="error-msg" id="error-msg" hidden></p>
+
+      <form id="login-form">
+        <div class="input-group">
+          <input type="email" id="email" placeholder=" " required>
+          <label for="email">Email or phone number</label>
+        </div>
+        <div class="input-group">
+          <input type="password" id="password" placeholder=" " required minlength="4">
+          <label for="password">Password</label>
+        </div>
+        <label class="remember-me"><input type="checkbox" id="show-login-password"> Show password</label>
+        <button type="submit" class="btn-signin-main">Sign In</button>
+
+        <button type="button" class="google-btn">G&nbsp;&nbsp; Continue with Google</button>
+
+        <div class="auth-helpers">
+          <label class="remember-me">
+            <input type="checkbox" id="remember"> Remember me
+          </label>
+          <a href="#" class="help-link">Forgot password?</a>
+        </div>
+      </form>
+
+      <p class="signup-prompt">
+        New to Netflix? <a href="signup.html">Sign up now</a>.
+      </p>
+      <p class="captcha-note">
+        This page is protected by a demo form, real Netflix uses Google reCAPTCHA to make sure you're not a bot. <a href="#">Learn more</a>.
+      </p>
+    </div>
+  </main>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="js/firebase.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>
