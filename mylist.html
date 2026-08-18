@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netflix - My List</title>
+<link rel="stylesheet" href="css/browse.css">
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <header class="nav" id="nav">
+    <div class="nav-left">
+      <a href="browse.html" class="back-btn" aria-label="Back">←</a>
+      <a href="browse.html">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 111 30'%3E%3Ctext x='0' y='24' font-family='Arial Black, Arial' font-weight='900' font-size='28' fill='%23E50914'%3ENETFLIX%3C/text%3E%3C/svg%3E" alt="Netflix" class="logo">
+      </a>
+      <nav class="nav-links">
+        <a href="browse.html">Home</a>
+        <a href="browse.html?cat=tv">TV Shows</a>
+        <a href="browse.html?cat=movies">Movies</a>
+        <a href="browse.html?cat=new">New &amp; Popular</a>
+        <a href="mylist.html" class="active">My List</a>
+      </nav>
+    </div>
+    <div class="nav-right">
+      <a href="search.html" class="icon-btn" aria-label="Search">🔍</a>
+      <span class="icon-btn" aria-label="Notifications">🔔</span>
+      <div class="profile-menu" id="profile-menu">
+        <button class="profile-btn" id="profile-btn">
+          <span class="nav-avatar" id="nav-avatar">🙂</span>
+          <span class="caret">▾</span>
+        </button>
+        <div class="profile-dropdown" id="profile-dropdown" hidden>
+          <a href="profile.html" class="dropdown-item">
+            <span id="dropdown-avatar">🙂</span> <span id="dropdown-name">Profile</span>
+          </a>
+          <hr>
+          <a href="profile.html" class="dropdown-item">Manage Profiles</a>
+          <a href="#" class="dropdown-item">Account</a>
+          <a href="#" class="dropdown-item">Help Centre</a>
+          <hr>
+          <a href="#" class="dropdown-item" id="sign-out-link">Sign out of Netflix</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="mylist-header">
+    <h1></h1>
+  </section>
+
+  <p class="mylist-empty" id="mylist-empty" hidden>
+    Your list is empty. Browse the catalogue and tap the <strong>+</strong> icon on
+    any title to add it here.
+  </p>
+
+  <section class="mylist-grid" id="mylist-grid"></section>
+
+  <!-- ===== DETAILS MODAL (same as browse.html) =====
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div class="modal-banner" id="modal-banner">
+        <div class="modal-banner-overlay"></div>
+        <h2 id="modal-title"></h2>
+        <div class="modal-buttons">
+          <button class="btn btn-play" id="modal-play">▶ Play</button>
+          <button class="icon-circle" id="modal-add" title="Add to My List">+</button>
+          <button class="icon-circle" id="modal-like" title="Like">👍</button>
+        </div>
+      </div>
+      <div class="modal-details">
+        <div class="modal-details-left">
+          <p class="modal-info-line">
+            <span class="modal-match" id="modal-match"></span>
+            <span id="modal-year"></span>
+            <span class="modal-rating" id="modal-rating"></span>
+            <span id="modal-duration"></span>
+          </p>
+          <p id="modal-description"></p>
+        </div>
+        <div class="modal-details-right">
+          <p><span class="meta-label">Genres:</span> <span id="modal-genres"></span></p>
+          <p><span class="meta-label">This show is:</span> <span id="modal-tags"></span></p>
+        </div>
+      </div>
+    </div>
+  </div> -->
+
+  <footer class="browse-footer">
+    <p>Netflix — demo project for learning purposes only.</p>
+  </footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="js/firebase.js"></script>
+<script src="js/browse.js"></script>
+</body>
+</html>

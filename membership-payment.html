@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netflix – Set up your payment</title>
+<link rel="stylesheet" href="css/login.css">
+<style>
+  .pay-box { max-width: 500px; }
+  .plan-summary {
+    background: #1f1f1f;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-bottom: 22px;
+  }
+  .plan-summary-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .plan-summary-top h3 { font-size: 1.1rem; margin: 0; }
+  .trial-tag {
+    background: #e50914;
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 3px;
+    letter-spacing: 0.3px;
+  }
+  .plan-summary p { color: #aaa; font-size: 0.88rem; margin: 0; }
+
+  .pay-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .pay-option {
+    border: 2px solid #444;
+    border-radius: 8px;
+    background: #181818;
+    overflow: hidden;
+    transition: border-color 0.15s;
+  }
+  .pay-option.open {
+    border-color: #e50914;
+  }
+  .pay-option-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .pay-option-header input {
+    width: 18px;
+    height: 18px;
+    accent-color: #e50914;
+  }
+  .pay-option-header .pay-icon { font-size: 1.4rem; }
+  .pay-option-header .pay-label { flex: 1; font-weight: 700; font-size: 1rem; }
+  .pay-option-header .pay-hint { color: #888; font-size: 0.8rem; }
+
+  .pay-option-body {
+    display: none;
+    padding: 0 16px 16px;
+    border-top: 1px solid #2a2a2a;
+  }
+  .pay-option.open .pay-option-body {
+    display: block;
+    padding-top: 14px;
+  }
+
+  .upi-apps {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .upi-apps button {
+    background: #2a2a2a;
+    border: 1px solid #555;
+    color: #fff;
+    border-radius: 20px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .upi-apps button.active,
+  .upi-apps button:hover {
+    border-color: #e50914;
+    background: rgba(229,9,20,0.15);
+  }
+
+  .split-row {
+    display: flex;
+    gap: 12px;
+  }
+  .split-row .input-group { flex: 1; }
+
+  .secure-note {
+    color: #8c8c8c;
+    font-size: 0.8rem;
+    margin-top: 16px;
+    text-align: center;
+    line-height: 1.5;
+  }
+  .pay-logos {
+    display: flex;
+    gap: 8px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+  }
+  .pay-logos span {
+    background: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 0.72rem;
+    color: #ccc;
+  }
+</style>
+</head>
+<body class="auth-body">
+
+  <header class="auth-header">
+    <a href="signup.html" class="back-btn" aria-label="Back">←</a>
+    <a href="index.html">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix" class="logo">
+    </a>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-box pay-box">
+      <h1>Set up your payment</h1>
+      <p class="step-text">Step 3 of 3 · Your membership starts after you add a payment method</p>
+
+      <div class="plan-summary" id="plan-summary">
+        <div class="plan-summary-top">
+          <h3 id="summary-plan">Standard plan</h3>
+          <span class="trial-tag">2 DAYS FREE</span>
+        </div>
+        <p id="summary-price">₹499/month after free trial · Cancel anytime</p>
+      </div>
+
+      <p class="error-msg" id="error-msg" hidden></p>
+
+      <p class="step-desc" style="margin-bottom:12px">Choose how to pay</p>
+
+      <div class="pay-methods">
+
+        <!-- CARD -->
+        <div class="pay-option open" id="opt-card">
+          <label class="pay-option-header">
+            <input type="radio" name="paymethod" value="card" checked>
+            <span class="pay-icon">💳</span>
+            <span class="pay-label">Credit or Debit Card</span>
+            <span class="pay-hint">Visa · Mastercard · RuPay</span>
+          </label>
+          <div class="pay-option-body">
+            <form id="card-form">
+              <div class="input-group">
+                <input type="text" id="card-name" placeholder=" " required autocomplete="cc-name">
+                <label for="card-name">Name on card</label>
+              </div>
+              <div class="input-group">
+                <input type="text" id="card-number" placeholder=" " required minlength="12" maxlength="19" inputmode="numeric" autocomplete="cc-number">
+                <label for="card-number">Card number</label>
+              </div>
+              <div class="split-row">
+                <div class="input-group">
+                  <input type="text" id="card-expiry" placeholder=" " required maxlength="5" autocomplete="cc-exp">
+                  <label for="card-expiry">MM/YY</label>
+                </div>
+                <div class="input-group">
+                  <input type="password" id="card-cvv" placeholder=" " required minlength="3" maxlength="4" inputmode="numeric" autocomplete="cc-csc">
+                  <label for="card-cvv">CVV</label>
+                </div>
+              </div>
+              <button type="submit" class="btn-signin-main">Start Membership</button>
+            </form>
+            <div class="pay-logos">
+              <span>Visa</span><span>Mastercard</span><span>RuPay</span><span>Amex</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- UPI -->
+        <div class="pay-option" id="opt-upi">
+          <label class="pay-option-header">
+            <input type="radio" name="paymethod" value="upi">
+            <span class="pay-icon">📱</span>
+            <span class="pay-label">UPI</span>
+            <span class="pay-hint">GPay · PhonePe · Paytm</span>
+          </label>
+          <div class="pay-option-body">
+            <form id="upi-form">
+              <p class="step-desc" style="margin-bottom:10px">Select your UPI app</p>
+              <div class="upi-apps" id="upi-apps">
+                <button type="button" data-app="GPay" class="active">GPay</button>
+                <button type="button" data-app="PhonePe">PhonePe</button>
+                <button type="button" data-app="Paytm">Paytm</button>
+                <button type="button" data-app="BHIM">BHIM</button>
+                <button type="button" data-app="Other">Other</button>
+              </div>
+              <div class="input-group">
+                <input type="text" id="upi-id" placeholder=" " required>
+                <label for="upi-id">UPI ID (e.g. yourname@oksbi)</label>
+              </div>
+              <div class="input-group">
+                <input type="text" id="upi-name" placeholder=" " required>
+                <label for="upi-name">Name linked to UPI</label>
+              </div>
+              <button type="submit" class="btn-signin-main">Start Membership</button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="secure-note">
+        🔒 Payments are secure and encrypted.<br>
+        You won’t be charged during your 2-day free trial.
+      </p>
+    </div>
+  </main>
+
+<script>
+(function () {
+  const pending = JSON.parse(sessionStorage.getItem("netflix_pending_signup") || "null");
+  if (!pending || !pending.plan) {
+    // Allow direct visit in demo with defaults
+    if (!pending) {
+      sessionStorage.setItem("netflix_pending_signup", JSON.stringify({
+        email: localStorage.getItem("netflix_current_user") || "demo@netflix.com",
+        plan: "Standard",
+        price: "499"
+      }));
+    }
+  }
+  const data = JSON.parse(sessionStorage.getItem("netflix_pending_signup"));
+  const prices = { Mobile: 149, Basic: 199, Standard: 499, Premium: 649 };
+  document.getElementById("summary-plan").textContent = data.plan + " plan";
+  document.getElementById("summary-price").textContent =
+    "₹" + (prices[data.plan] || data.price || 499) + "/month after free trial · Cancel anytime";
+
+  // Accordion: open one payment method at a time
+  const options = document.querySelectorAll(".pay-option");
+  document.querySelectorAll('input[name="paymethod"]').forEach((radio) => {
+    radio.addEventListener("change", () => {
+      options.forEach((opt) => opt.classList.remove("open"));
+      const selected = radio.closest(".pay-option");
+      if (selected) selected.classList.add("open");
+    });
+  });
+  // Also open when clicking header area
+  document.querySelectorAll(".pay-option-header").forEach((header) => {
+    header.addEventListener("click", (e) => {
+      const radio = header.querySelector("input");
+      if (radio && !radio.checked) {
+        radio.checked = true;
+        radio.dispatchEvent(new Event("change"));
+      }
+    });
+  });
+
+  // UPI app chips
+  let selectedUpiApp = "GPay";
+  document.querySelectorAll("#upi-apps button").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      document.querySelectorAll("#upi-apps button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedUpiApp = btn.dataset.app;
+    });
+  });
+
+  // Auto-format card number & expiry
+  const cardNumber = document.getElementById("card-number");
+  cardNumber.addEventListener("input", () => {
+    let v = cardNumber.value.replace(/\D/g, "").slice(0, 16);
+    cardNumber.value = v.replace(/(.{4})/g, "$1 ").trim();
+  });
+  const cardExpiry = document.getElementById("card-expiry");
+  cardExpiry.addEventListener("input", () => {
+    let v = cardExpiry.value.replace(/\D/g, "").slice(0, 4);
+    if (v.length >= 3) v = v.slice(0, 2) + "/" + v.slice(2);
+    cardExpiry.value = v;
+  });
+
+  function showError(msg) {
+    const box = document.getElementById("error-msg");
+    box.textContent = msg;
+    box.hidden = false;
+  }
+
+  function finishPayment(method, detail) {
+    const users = JSON.parse(localStorage.getItem("netflix_users") || "{}");
+    const email = data.email;
+    if (users[email]) {
+      users[email].plan = data.plan;
+      users[email].paymentMethod = method;
+      users[email].paymentDetail = detail;
+      users[email].trialEnds = Date.now() + 2 * 24 * 60 * 60 * 1000;
+      users[email].subscriptionStatus = "trial";
+      localStorage.setItem("netflix_users", JSON.stringify(users));
+    }
+    localStorage.setItem("netflix_current_user", email);
+    sessionStorage.removeItem("netflix_pending_signup");
+    window.location.href = "profile.html";
+  }
+
+  document.getElementById("card-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const number = cardNumber.value.replace(/\s/g, "");
+    if (number.length < 12) {
+      showError("Please enter a valid card number.");
+      return;
+    }
+    if (!/^\d{2}\/\d{2}$/.test(cardExpiry.value)) {
+      showError("Enter expiry as MM/YY.");
+      return;
+    }
+    finishPayment("card", "•••• " + number.slice(-4));
+  });
+
+  document.getElementById("upi-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const upi = document.getElementById("upi-id").value.trim();
+    const name = document.getElementById("upi-name").value.trim();
+    if (!upi.includes("@")) {
+      showError("Enter a valid UPI ID (example: name@oksbi).");
+      return;
+    }
+    if (!name) {
+      showError("Enter the name linked to your UPI.");
+      return;
+    }
+    finishPayment("upi", selectedUpiApp + " · " + upi);
+  });
+})();
+</script>
+</body>
+</html>

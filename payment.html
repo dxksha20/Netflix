@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netflix Snacks | Payment</title>
+  <link rel="stylesheet" href="css/popcorn.css">
+</head>
+<body>
+  <header class="snack-nav">
+    <a href="popcorn.html" class="brand">NETFLIX</a>
+    <a href="popcorn.html">← Edit Cart</a>
+  </header>
+
+  <main class="checkout-page">
+    <section>
+      <p class="eyebrow">SECURE CHECKOUT</p>
+      <h1>Almost snack time.</h1>
+
+      <form id="payment-form" class="payment-form">
+        <!-- Payment method first -->
+        <fieldset class="payment-methods">
+          <legend>Payment method</legend>
+          <label class="pay-opt">
+            <input type="radio" name="pay" value="card" checked> Credit / Debit Card
+          </label>
+          <label class="pay-opt">
+            <input type="radio" name="pay" value="upi"> UPI / Digital Wallet
+          </label>
+          <label class="pay-opt">
+            <input type="radio" name="pay" value="cod"> Cash on Delivery (COD)
+          </label>
+        </fieldset>
+
+        <!-- Common: contact + delivery (always required) -->
+        <div class="form-block">
+          <h3>Delivery details</h3>
+          <label>Full name
+            <input type="text" id="full-name" name="fullName" required placeholder="Your full name">
+          </label>
+          <label>Phone number
+            <input type="tel" id="phone" name="phone" required minlength="10" placeholder="10-digit mobile number">
+          </label>
+          <label>Delivery address
+            <textarea id="address" name="address" required placeholder="House / street / landmark / city / pincode"></textarea>
+          </label>
+        </div>
+
+        <!-- Card fields -->
+        <div class="form-block" id="card-fields">
+          <h3>Card details</h3>
+          <label>Card number
+            <input type="text" id="card-number" name="cardNumber" minlength="12" placeholder="1234 5678 9012 3456" inputmode="numeric">
+          </label>
+          <div class="payment-split">
+            <label>Expiry
+              <input type="text" id="card-expiry" name="expiry" placeholder="MM/YY">
+            </label>
+            <label>CVV
+              <input type="password" id="card-cvv" name="cvv" minlength="3" placeholder="123" inputmode="numeric">
+            </label>
+          </div>
+        </div>
+
+        <!-- UPI fields -->
+        <div class="form-block" id="upi-fields" hidden>
+          <h3>UPI details</h3>
+          <p class="field-hint" style="margin-bottom:10px">Select your UPI app</p>
+          <div class="upi-apps" id="snack-upi-apps">
+            <button type="button" data-app="GPay" class="active">GPay</button>
+            <button type="button" data-app="PhonePe">PhonePe</button>
+            <button type="button" data-app="Paytm">Paytm</button>
+            <button type="button" data-app="BHIM">BHIM</button>
+          </div>
+          <label>UPI ID
+            <input type="text" id="upi-id" name="upiId" placeholder="yourname@oksbi">
+          </label>
+          <label>Name on UPI
+            <input type="text" id="upi-name" name="upiName" placeholder="Name linked to UPI">
+          </label>
+          <p class="field-hint">You will get a collect request on your UPI app after placing the order.</p>
+        </div>
+
+        <!-- COD note -->
+        <div class="form-block" id="cod-note" hidden>
+          <div class="cod-banner">
+            <strong>Cash on Delivery</strong>
+            <p>Pay with cash when your snacks arrive. Keep exact change ready if possible.</p>
+          </div>
+        </div>
+
+        <button type="submit">Place Order</button>
+      </form>
+    </section>
+
+    <aside class="order-summary">
+      <h2>Order summary</h2>
+      <div id="payment-items"></div>
+      <p>Total <strong id="payment-total">₹0</strong></p>
+    </aside>
+  </main>
+
+  <script src="js/popcorn.js"></script>
+</body>
+</html>
